@@ -70,6 +70,12 @@ models/
 *.pth
 *.onnx
 
+# Specific large model files
+models/imgModel/ArtfulNSFWV2Flux.safetensors
+models/imgModel/getphatFLUXReality_v11Softcore.safetensors
+models/imgModel/realisticVisionV60B1_v51HyperVAE.safetensors
+models/llmModel/Mistral-Small-22B-ArliAI-RPMax-Diluted.Q4_K_M.gguf
+
 # Generated content
 data/generated/
 data/conversations/
