@@ -296,8 +296,8 @@ class ImageGenerationPerformanceOptimizer:
         
         return base_score
     
-    def get_optimal_device_string(self) -> str:
-        """Get the optimal device string for model loading"""
+    def get_optimal_device(self) -> str:
+        """Get the optimal device for model loading"""
         if self.optimal_device == DeviceType.GPU:
             gpu_id = getattr(self, 'selected_gpu_id', 0)
             return f"cuda:{gpu_id}"
@@ -305,6 +305,52 @@ class ImageGenerationPerformanceOptimizer:
             return "mps"
         else:
             return "cpu"
+    
+    def get_optimal_device_string(self) -> str:
+        """Get the optimal device string for model loading"""
+        return self.get_optimal_device()
+    
+    def get_device_info(self) -> Dict[str, Any]:
+        """Get detailed information about the selected device"""
+        device_info = {
+            'device': self.get_optimal_device(),
+            'device_type': self.optimal_device.value,
+            'torch_available': TORCH_AVAILABLE,
+            'cuda_available': torch.cuda.is_available() if TORCH_AVAILABLE else False
+        }
+        
+        if self.optimal_device == DeviceType.GPU and TORCH_AVAILABLE and torch.cuda.is_available():
+            gpu_id = getattr(self, 'selected_gpu_id', 0)
+            try:
+                gpu_props = torch.cuda.get_device_properties(gpu_id)
+                gpu_name = torch.cuda.get_device_name(gpu_id)
+                gpu_memory_gb = gpu_props.total_memory / 1024**3
+                
+                device_info.update({
+                    'gpu_id': gpu_id,
+                    'gpu_name': gpu_name,
+                    'gpu_memory_gb': round(gpu_memory_gb, 1),
+                    'compute_capability': f"{gpu_props.major}.{gpu_props.minor}",
+                    'multiprocessor_count': gpu_props.multi_processor_count,
+                    'gpu_type': self._classify_gpu_type(gpu_name, gpu_memory_gb)
+                })
+                
+                # Add memory usage if available
+                try:
+                    memory_allocated = torch.cuda.memory_allocated(gpu_id) / 1024**2  # MB
+                    memory_reserved = torch.cuda.memory_reserved(gpu_id) / 1024**2   # MB
+                    device_info.update({
+                        'memory_allocated_mb': round(memory_allocated, 1),
+                        'memory_reserved_mb': round(memory_reserved, 1)
+                    })
+                except Exception:
+                    pass
+                    
+            except Exception as e:
+                logger.error(f"Error getting GPU info: {e}")
+                device_info['gpu_error'] = str(e)
+        
+        return device_info
     
     def get_selected_gpu_info(self) -> Optional[Dict[str, Any]]:
         """Get information about the currently selected GPU"""
@@ -794,57 +840,4 @@ class ImageGenerationPerformanceOptimizer:
                 'cache_usage_ratio': cache_size / self.max_cache_size_mb,
                 'cache_hits': self.performance_stats['cache_hits'],
                 'cache_misses': self.performance_stats['cache_misses'],
-                'hit_ratio': self.performance_stats['cache_hits'] / max(1, self.performance_stats['cache_hits'] + self.performance_stats['cache_misses'])
-            },
-            'device_info': {
-                'optimal_device': self.optimal_device.value,
-                'gpu_available': resources.gpu_available,
-                'gpu_memory_total_mb': resources.gpu_memory_total,
-                'gpu_memory_used_mb': resources.gpu_memory_used,
-                'gpu_memory_free_mb': resources.gpu_memory_free,
-                'gpu_utilization_percent': resources.gpu_utilization
-            },
-            'system_resources': {
-                'cpu_memory_total_mb': resources.cpu_memory_total,
-                'cpu_memory_used_mb': resources.cpu_memory_used,
-                'cpu_memory_free_mb': resources.cpu_memory_free,
-                'cpu_usage_percent': resources.cpu_usage_percent
-            },
-            'performance_counters': self.performance_stats.copy()
-        }
-    
-    def shutdown(self):
-        """Shutdown the performance optimizer"""
-        logger.info("Shutting down performance optimizer")
-        
-        self.cleanup_running = False
-        
-        if hasattr(self, 'cleanup_task'):
-            self.cleanup_task.cancel()
-        
-        # Clear cache
-        with self.cache_lock:
-            self.model_cache.clear()
-        
-        # Final memory cleanup
-        self.cleanup_memory(force=True)
-
-# Global instance
-_performance_optimizer: Optional[ImageGenerationPerformanceOptimizer] = None
-
-def get_performance_optimizer() -> ImageGenerationPerformanceOptimizer:
-    """Get the global performance optimizer instance"""
-    global _performance_optimizer
-    
-    if _performance_optimizer is None:
-        _performance_optimizer = ImageGenerationPerformanceOptimizer()
-    
-    return _performance_optimizer
-
-def shutdown_performance_optimizer():
-    """Shutdown the global performance optimizer"""
-    global _performance_optimizer
-    
-    if _performance_optimizer is not None:
-        _performance_optimizer.shutdown()
-        _performance_optimizer = None
+  
