@@ -840,4 +840,57 @@ class ImageGenerationPerformanceOptimizer:
                 'cache_usage_ratio': cache_size / self.max_cache_size_mb,
                 'cache_hits': self.performance_stats['cache_hits'],
                 'cache_misses': self.performance_stats['cache_misses'],
-  
+                'hit_ratio': self.performance_stats['cache_hits'] / max(1, self.performance_stats['cache_hits'] + self.performance_stats['cache_misses'])
+            },
+            'device_info': {
+                'optimal_device': self.optimal_device.value,
+                'gpu_available': resources.gpu_available,
+                'gpu_memory_total_mb': resources.gpu_memory_total,
+                'gpu_memory_used_mb': resources.gpu_memory_used,
+                'gpu_memory_free_mb': resources.gpu_memory_free,
+                'gpu_utilization_percent': resources.gpu_utilization
+            },
+            'system_resources': {
+                'cpu_memory_total_mb': resources.cpu_memory_total,
+                'cpu_memory_used_mb': resources.cpu_memory_used,
+                'cpu_memory_free_mb': resources.cpu_memory_free,
+                'cpu_usage_percent': resources.cpu_usage_percent
+            },
+            'performance_counters': self.performance_stats.copy()
+        }
+    
+    def shutdown(self):
+        """Shutdown the performance optimizer"""
+        logger.info("Shutting down performance optimizer")
+        
+        self.cleanup_running = False
+        
+        if hasattr(self, 'cleanup_task'):
+            self.cleanup_task.cancel()
+        
+        # Clear cache
+        with self.cache_lock:
+            self.model_cache.clear()
+        
+        # Final memory cleanup
+        self.cleanup_memory(force=True)
+
+# Global instance
+_performance_optimizer: Optional[ImageGenerationPerformanceOptimizer] = None
+
+def get_performance_optimizer() -> ImageGenerationPerformanceOptimizer:
+    """Get the global performance optimizer instance"""
+    global _performance_optimizer
+    
+    if _performance_optimizer is None:
+        _performance_optimizer = ImageGenerationPerformanceOptimizer()
+    
+    return _performance_optimizer
+
+def shutdown_performance_optimizer():
+    """Shutdown the global performance optimizer"""
+    global _performance_optimizer
+    
+    if _performance_optimizer is not None:
+        _performance_optimizer.shutdown()
+        _performance_optimizer = None

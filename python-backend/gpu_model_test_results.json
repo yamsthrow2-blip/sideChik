@@ -1,0 +1,58 @@
+{
+  "timestamp": "2025-09-03T13:13:19.011243",
+  "gpu_detection": {
+    "cuda_available": true,
+    "device_count": 1,
+    "devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 2050",
+        "memory_gb": 3.99957275390625,
+        "compute_capability": "8.6",
+        "multiprocessors": 16,
+        "type": "DEDICATED_NVIDIA"
+      }
+    ],
+    "selected_device": 0,
+    "device_type": "dedicated"
+  },
+  "model_tests": {
+    "ArtfulNSFWV2Flux.safetensors": {
+      "model_name": "ArtfulNSFWV2Flux.safetensors",
+      "success": false,
+      "generation_time": null,
+      "memory_usage": {},
+      "error": "Exception during generation: ImageGenerationService.generate_image() got an unexpected keyword argument 'num_inference_steps'"
+    },
+    "getphatFLUXReality_v11Softcore.safetensors": {
+      "model_name": "getphatFLUXReality_v11Softcore.safetensors",
+      "success": false,
+      "generation_time": null,
+      "memory_usage": {},
+      "error": "Exception during generation: ImageGenerationService.generate_image() got an unexpected keyword argument 'num_inference_steps'"
+    },
+    "realisticVisionV60B1_v51HyperVAE.safetensors": {
+      "model_name": "realisticVisionV60B1_v51HyperVAE.safetensors",
+      "success": false,
+      "generation_time": null,
+      "memory_usage": {},
+      "error": "Exception during generation: ImageGenerationService.generate_image() got an unexpected keyword argument 'num_inference_steps'"
+    }
+  },
+  "system_info": {
+    "cpu": {
+      "cpu_count": 8,
+      "cpu_percent": 7.2,
+      "memory_total_gb": 7.355533599853516,
+      "memory_available_gb": 0.06279373168945312,
+      "memory_percent": 99.1
+    },
+    "pytorch": {
+      "version": "2.7.1+cu118",
+      "cuda_available": true,
+      "cuda_version": "11.8",
+      "device_count": 1
+    }
+  },
+  "errors": []
+}
