@@ -1,0 +1,426 @@
+.settings-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #1a1a1a;
+  color: #ffffff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.settings-panel.loading {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.settings-panel.error {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #444;
+  border-top: 3px solid #ff6b9d;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: #2a2a2a;
+  border-bottom: 1px solid #444;
+}
+
+.settings-header h2 {
+  margin: 0;
+  color: #ff6b9d;
+  font-size: 24px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.export-btn, .import-btn {
+  padding: 8px 16px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #444;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.export-btn:hover, .import-btn:hover {
+  background: #555;
+  border-color: #ff6b9d;
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: #dc2626;
+  transform: scale(1.1);
+}
+
+.settings-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.settings-sidebar {
+  width: 250px;
+  background: #2a2a2a;
+  border-right: 1px solid #444;
+  padding: 20px 0;
+  overflow-y: auto;
+}
+
+.section-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 24px;
+  border: none;
+  background: transparent;
+  color: #ccc;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.section-btn:hover {
+  background: #333;
+  color: #ffffff;
+}
+
+.section-btn.active {
+  background: #ff6b9d;
+  color: #ffffff;
+}
+
+.section-icon {
+  font-size: 18px;
+  width: 20px;
+  text-align: center;
+}
+
+.section-title {
+  font-weight: 500;
+}
+
+.settings-main {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.settings-section {
+  max-width: 600px;
+}
+
+.settings-section h3 {
+  margin: 0 0 24px 0;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.setting-group {
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #333;
+}
+
+.setting-group:last-child {
+  border-bottom: none;
+}
+
+.setting-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.setting-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #ff6b9d;
+}
+
+.setting-description {
+  margin: 8px 0 0 0;
+  color: #888;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.sub-setting {
+  margin-top: 12px;
+  padding-left: 24px;
+  border-left: 2px solid #444;
+}
+
+.sub-setting label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.sub-setting input[type="number"] {
+  width: 80px;
+  padding: 4px 8px;
+  border: 1px solid #444;
+  border-radius: 4px;
+  background: #333;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.setting-group > label:not(.setting-label) {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.setting-group select {
+  width: 100%;
+  max-width: 300px;
+  padding: 8px 12px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #333;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.setting-group select:focus {
+  outline: none;
+  border-color: #ff6b9d;
+}
+
+.setting-group input[type="range"] {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 8px;
+  accent-color: #ff6b9d;
+}
+
+.setting-group input[type="number"] {
+  width: 100px;
+  padding: 8px 12px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #333;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.setting-group input[type="number"]:focus {
+  outline: none;
+  border-color: #ff6b9d;
+}
+
+.backup-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.backup-btn, .restore-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.backup-btn {
+  background: #4ade80;
+  color: #ffffff;
+}
+
+.backup-btn:hover {
+  background: #22c55e;
+}
+
+.restore-btn {
+  background: #f59e0b;
+  color: #ffffff;
+}
+
+.restore-btn:hover {
+  background: #d97706;
+}
+
+.backup-status {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #333;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.settings-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  background: #2a2a2a;
+  border-top: 1px solid #444;
+}
+
+.reset-btn {
+  padding: 8px 16px;
+  border: 1px solid #ef4444;
+  border-radius: 6px;
+  background: transparent;
+  color: #ef4444;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reset-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.footer-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.cancel-btn, .save-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-btn {
+  background: #444;
+  color: #ffffff;
+}
+
+.cancel-btn:hover {
+  background: #555;
+}
+
+.save-btn {
+  background: #ff6b9d;
+  color: #ffffff;
+}
+
+.save-btn:hover:not(:disabled) {
+  background: #e55a8a;
+}
+
+.save-btn:disabled {
+  background: #666;
+  cursor: not-allowed;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .settings-content {
+    flex-direction: column;
+  }
+  
+  .settings-sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    border-right: none;
+    border-bottom: 1px solid #444;
+    padding: 12px 0;
+  }
+  
+  .section-btn {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+  
+  .settings-main {
+    padding: 16px;
+  }
+  
+  .settings-header {
+    padding: 16px;
+  }
+  
+  .header-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .settings-footer {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+  
+  .footer-actions {
+    justify-content: stretch;
+  }
+  
+  .footer-actions button {
+    flex: 1;
+  }
+}
+
+/* No animations class */
+.no-animations * {
+  animation-duration: 0s !important;
+  transition-duration: 0s !important;
+}

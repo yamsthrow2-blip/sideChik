@@ -1,0 +1,166 @@
+.appearance-editor {
+  display: flex;
+  height: 100%;
+  gap: 2rem;
+}
+
+.editor-sidebar {
+  width: 280px;
+  background: var(--bg-secondary);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.editor-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 1rem;
+}
+
+.appearance-section {
+  max-width: 800px;
+}
+
+.appearance-section h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.appearance-section p {
+  margin: 0 0 2rem 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.physical-grid,
+.face-grid,
+.hair-grid,
+.body-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.appearance-preview {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.appearance-preview h4 {
+  margin: 0 0 1rem 0;
+  color: var(--text-primary);
+}
+
+.avatar-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.avatar-preview p {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.preview-stats {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.preview-stats div {
+  margin-bottom: 0.25rem;
+}/* Intimate 
+section styling */
+.intimate-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.intimate-subsection {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.intimate-subsection h4 {
+  color: #ff6b9d;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 107, 157, 0.3);
+  padding-bottom: 0.5rem;
+}
+
+.nsfw-warning {
+  background: linear-gradient(135deg, #ff6b9d, #c44569);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  border-left: 4px solid #ff4757;
+}
+
+.section-nav-item.active .section-icon {
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.section-nav-item[data-section="intimate"] {
+  border-left: 3px solid #ff6b9d;
+}
+
+.section-nav-item[data-section="intimate"]:hover {
+  background: rgba(255, 107, 157, 0.1);
+}
+
+.section-nav-item[data-section="intimate"].active {
+  background: rgba(255, 107, 157, 0.2);
+  border-left-color: #ff4757;
+}
+
+/* Color input styling for intimate section */
+.intimate-subsection .color-input {
+  width: 100%;
+  height: 40px;
+  border: 2px solid rgba(255, 107, 157, 0.3);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.intimate-subsection .color-input:hover {
+  border-color: #ff6b9d;
+  box-shadow: 0 0 10px rgba(255, 107, 157, 0.3);
+}
+
+/* Responsive design for intimate section */
+@media (max-width: 768px) {
+  .intimate-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .intimate-subsection {
+    padding: 1rem;
+  }
+}
+
+/* Adult content warning styling */
+.appearance-section h3:has-text("🔞") {
+  color: #ff6b9d;
+  text-shadow: 0 0 10px rgba(255, 107, 157, 0.5);
+}

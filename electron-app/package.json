@@ -1,0 +1,96 @@
+{
+  "name": "ai-girlfriend-assistant-frontend",
+  "version": "1.0.0",
+  "description": "AI Girlfriend Assistant - Electron Frontend",
+  "main": "dist/main/main.js",
+  "homepage": "./",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "electron:dev": "tsc && electron dist/main/main.js",
+    "electron:build": "tsc && electron-builder",
+    "electron:pack": "npm run build && electron-builder --dir",
+    "electron:dist": "npm run build && electron-builder --publish=never",
+    "check-requirements": "node ../build-scripts/system-requirements.js",
+    "build-installer": "node ../build-scripts/build-installer.js",
+    "build-full": "npm run check-requirements && npm run build-installer",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.10.5",
+    "@emotion/styled": "^11.10.5",
+    "@mui/icons-material": "^5.11.0",
+    "@mui/material": "^5.11.8",
+    "axios": "^1.3.4",
+    "fabric": "^5.2.4",
+    "framer-motion": "^10.0.1",
+    "react": "^18.2.0",
+    "react-color": "^2.19.3",
+    "react-dom": "^18.2.0",
+    "react-dropzone": "^14.2.3",
+    "react-router-dom": "^6.8.1",
+    "react-slider": "^2.0.4",
+    "socket.io-client": "^4.6.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.8.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/electron": "^1.4.38",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^18.14.2",
+    "@types/react": "^18.0.28",
+    "@types/react-dom": "^18.0.11",
+    "@vitejs/plugin-react": "^3.1.0",
+    "babel-jest": "^30.1.2",
+    "concurrently": "^7.6.0",
+    "electron": "^37.3.1",
+    "electron-builder": "^23.6.0",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^30.1.3",
+    "jest-environment-jsdom": "^30.1.2",
+    "ts-jest": "^29.4.1",
+    "typescript": "^4.9.4",
+    "vite": "^4.1.0"
+  },
+  "build": {
+    "appId": "com.aigirlfriend.assistant",
+    "productName": "AI Girlfriend Assistant",
+    "directories": {
+      "output": "../../dist"
+    },
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../python-backend/dist",
+        "to": "backend"
+      },
+      {
+        "from": "../models",
+        "to": "models"
+      },
+      {
+        "from": "../data",
+        "to": "data"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI Girlfriend Assistant"
+    }
+  }
+}

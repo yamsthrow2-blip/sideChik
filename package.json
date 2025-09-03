@@ -1,0 +1,35 @@
+{
+  "name": "ai-girlfriend-assistant",
+  "version": "1.0.0",
+  "description": "AI Girlfriend Assistant - Standalone Windows Desktop Application",
+  "main": "electron-app/src/main/main.js",
+  "homepage": "./",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:electron\"",
+    "dev:backend": "cd python-backend && python -m uvicorn api.main:app --reload --host 127.0.0.1 --port 8000",
+    "dev:frontend": "cd electron-app && npm run dev",
+    "dev:electron": "wait-on http://localhost:3000 && cd electron-app && npm run electron:dev",
+    "build": "npm run build:backend && npm run build:frontend && npm run build:electron",
+    "build:backend": "cd python-backend && python -m PyInstaller --onefile api/main.py",
+    "build:frontend": "cd electron-app && npm run build",
+    "build:electron": "cd electron-app && npm run electron:build",
+    "install:all": "npm install && cd electron-app && npm install && cd ../python-backend && pip install -r requirements.txt",
+    "setup:dev": "npm run install:all && npm run setup:models",
+    "setup:models": "cd python-backend && python scripts/download_models.py",
+    "package": "cd electron-app && npm run electron:pack",
+    "dist": "cd electron-app && npm run electron:dist"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "wait-on": "^7.2.0"
+  },
+  "keywords": [
+    "ai",
+    "assistant",
+    "electron",
+    "desktop",
+    "windows"
+  ],
+  "author": "AI Girlfriend Assistant",
+  "license": "MIT"
+}
